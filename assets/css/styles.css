@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Xeledif shopfront: shared styles
+   Mobile-first: the base rules describe the small-screen layout, and
+   min-width media queries ADD complexity for larger screens. Phones are the
+   most constrained case, so starting there avoids overflow bugs.
+   ========================================================================== */
+
+/* ---- 1. Design tokens ----------------------------------------------------
+   Custom properties (--name) are named values defined once and reused.
+   To change the brand colour later, you edit ONE line here, not fifty rules.
+   Colours come from the LMS palette in DESIGN_GUIDELINES.md. */
+:root {
+  --color-primary: #5B21B6;        /* deep purple: brand + main actions */
+  --color-primary-dark: #4C1D95;   /* hover state, slightly darker */
+  --color-secondary: #1D9E75;      /* teal: accents only (see contrast note) */
+  --color-ink: #1A1A1A;            /* main text */
+  --color-grey: #555555;           /* secondary text */
+  --color-border: #DDDDDD;
+  --color-bg: #FFFFFF;
+  --color-bg-soft: #F5F5F5;
+  --color-focus: #BA7517;          /* amber focus ring: stands out on white AND purple */
+
+  /* Contrast note: teal #1D9E75 on white is only about 3.4:1, below the 4.5:1
+     WCAG AA minimum for normal text. So teal is used for borders, shapes and
+     large elements, never for small text, and never as a white-text button. */
+
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* A small spacing scale keeps gaps consistent (rem = relative to base font). */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+  --radius: 0.5rem;
+  --content-width: 68rem;
+}
+
+/* ---- 2. Base ------------------------------------------------------------ */
+/* border-box makes width include padding and border, which prevents the
+   classic "box is wider than I set it" overflow problem. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.6;              /* comfortable reading rhythm */
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+img { max-width: 100%; height: auto; }   /* images never burst out of their container */
+
+h1, h2, h3 { line-height: 1.25; }
+
+a { color: var(--color-primary); }
+
+/* Visible keyboard focus. :focus-visible shows the ring for keyboard users
+   without cluttering mouse clicks. Never remove focus outlines without
+   replacing them: keyboard users would lose their place on the page. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* A reusable centred column. Every section uses it so edges line up. */
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+/* Hidden visually but still read by screen readers (for text labels). */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- 3. Skip link --------------------------------------------------------
+   The first Tab press reveals it. It lets keyboard users jump past the
+   navigation straight to the content. */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -4rem;                    /* parked off-screen until focused */
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 100;
+}
+.skip-link:focus { top: var(--space-1); }
+
+/* ---- 4. Buttons --------------------------------------------------------- */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;                   /* white on #5B21B6 is about 9:1, passes AA */
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+
+/* Secondary style: outline only, so one primary action stands out per view. */
+.button--secondary { background: transparent; color: var(--color-primary); }
+.button--secondary:hover { background: var(--color-bg-soft); }
+
+/* ---- 5. Header and navigation -------------------------------------------- */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;               /* on mobile the nav drops to its own row */
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding-block: var(--space-1);
+}
+.brand img { display: block; height: 3.25rem; width: auto; }
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;        /* stacked on mobile */
+}
+.nav-list a {
+  display: block;
+  padding: 0.75rem 0.25rem;      /* large tap target for thumbs */
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.nav-list a:hover { color: var(--color-primary); }
+
+/* The current page is marked in HTML with aria-current="page". Styling the
+   attribute keeps the visual and the screen-reader meaning in sync. It also
+   uses an underline, so colour is not the only signal. */
+.nav-list a[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4rem;
+}
+
+/* The CTA button is in the markup but only shown beside the nav on desktop;
+   on mobile it sits inside the menu list instead. */
+.header-cta { display: none; }
+
+/* Progressive enhancement: main.js adds class "js" to <html>.
+   Without JS, the menu button is hidden and the links just stay visible,
+   so the site still works. With JS, the menu collapses behind the button. */
+.nav-toggle { display: none; }
+.js .nav-toggle {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.js .site-nav { display: none; flex-basis: 100%; }
+.js .site-nav.is-open { display: block; }
+
+/* ---- 6. Hero and badges --------------------------------------------------- */
+.hero { padding-block: var(--space-4); background: var(--color-bg-soft); }
+.hero h1 { font-size: 1.75rem; max-width: 40rem; margin-top: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Curriculum availability label (used from Phase 2). The status is spelled
+   out in words, so meaning never depends on colour alone. */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--color-secondary);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);       /* dark text on white: teal is the border only */
+}
+
+/* ---- 7. Footer ----------------------------------------------------------- */
+.site-footer {
+  margin-top: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+  color: var(--color-grey);      /* #555 on #F5F5F5 is about 6.9:1, passes AA */
+}
+.footer-grid { display: grid; gap: var(--space-3); }   /* one column on mobile */
+.footer-title { margin-top: 0; color: var(--color-ink); font-size: 1rem; }
+.footer-list { list-style: none; margin: 0; padding: 0; }
+.footer-list li { padding-block: 0.2rem; }
+
+/* ---- 8. Larger screens --------------------------------------------------- */
+@media (min-width: 48em) {           /* about 768px: tablet and up */
+  .hero h1 { font-size: 2.5rem; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+
+  /* Desktop: menu always visible, button hidden, links in a row. */
+  .js .nav-toggle { display: none; }
+  .site-nav, .js .site-nav { display: block; flex-basis: auto; margin-left: auto; }
+  .nav-list { flex-direction: row; align-items: center; gap: var(--space-1); }
+  .nav-list a { padding: 0.5rem 0.6rem; }
+  .nav-cta-item { display: none; }   /* the standalone header button replaces it */
+  .header-cta { display: inline-block; }
+}
+
+/* ---- 9. Reduced motion --------------------------------------------------- */
+/* Some people get dizzy or distracted by animation. If their device asks for
+   less motion, stop all transitions and animations. (Nothing animates yet;
+   this makes any future motion safe by default.) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
