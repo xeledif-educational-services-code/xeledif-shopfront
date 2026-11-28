@@ -1,0 +1,11 @@
+# Keep editor and OS clutter out of the repository. Committing it adds noise
+# to every diff and can leak personal machine settings.
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Safety net: this repo is public, so secrets and private data must never
+# be committed. Ignoring common names makes an accidental "git add ." safer.
+.env
+*.pem
+*.key
