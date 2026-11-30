@@ -32,3 +32,46 @@
   .page-header h1 { font-size: 2.25rem; }
   .contact-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---- LMS page ---- */
+/* Term -> Topic -> Step: a real hierarchy, so three linked blocks fit the content. */
+.structure { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.structure li { padding: var(--space-2); border-left: 6px solid var(--color-primary); border-radius: 0.25rem; background: var(--color-bg-soft); }
+.structure strong { display: block; font-size: 1.1rem; }
+
+/* Feature cards: one column on phones, two on tablets, three on desktops. */
+.feature-grid { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.feature-card { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.feature-card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.feature-card p { margin: 0; }
+
+@media (min-width: 48em) {
+  .structure { grid-template-columns: repeat(3, 1fr); }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 64em) {
+  .feature-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---- Illustration frames ---- */
+/* A simple browser-style frame around an illustration. The three dots are
+   decoration only (drawn with CSS, no extra markup). */
+.device { position: relative; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius); background: #fff; }
+.device::before { content: ""; display: block; height: 2rem; background: var(--color-bg-soft); border-bottom: 1px solid var(--color-border); }
+.device::after { content: ""; position: absolute; top: 0.75rem; left: 0.75rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #D85A30; box-shadow: 0.85rem 0 #BA7517, 1.7rem 0 #639922; }
+.device img { display: block; width: 100%; height: auto; }
+
+.showcase { display: grid; gap: var(--space-3); margin-top: var(--space-3); align-items: start; }
+.showcase-item, .report-page { margin: 0; }
+.showcase-item figcaption, .report-page figcaption { margin-top: var(--space-1); font-size: 0.9rem; color: var(--color-grey); }
+
+/* Report pages: a sideways swipe on phones (scroll-snap makes each page "click"
+   into place) and three columns side by side on large screens. No JavaScript needed. */
+.report-pages { display: flex; gap: var(--space-2); margin-top: var(--space-3); padding-bottom: var(--space-1); overflow-x: auto; scroll-snap-type: x mandatory; }
+.report-page { flex: 0 0 85%; scroll-snap-align: center; }
+
+@media (min-width: 64em) {
+  .showcase { grid-template-columns: 1fr 1fr; }
+  .report-pages { overflow: visible; }
+  .report-page { flex: 1 1 0; }
+}

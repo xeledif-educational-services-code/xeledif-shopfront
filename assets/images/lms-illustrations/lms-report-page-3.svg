@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="850" viewBox="1210 20 560 850" role="img" aria-labelledby="title desc">
+  <title id="title">Xeledif Monthly Learning Progress Report</title>
+  <desc id="desc">Three-page sample pupil progress report showing performance, strengths, areas to focus on, skill assessments and recommended next steps.</desc>
+
+  <defs>
+    <style>
+      .page { fill:#ffffff; stroke:#dce4e1; stroke-width:2; }
+      .heading { font: bold 19px Arial, sans-serif; fill:#0f5132; }
+      .subheading { font: bold 11px Arial, sans-serif; fill:#263b32; }
+      .body { font: 10px Arial, sans-serif; fill:#303b36; }
+      .small { font: 8px Arial, sans-serif; fill:#64716b; }
+      .tiny { font: 7px Arial, sans-serif; fill:#64716b; }
+      .strong { font: bold 10px Arial, sans-serif; fill:#263b32; }
+      .metric { font: bold 27px Arial, sans-serif; fill:#0d6e52; }
+      .metric-label { font: 9px Arial, sans-serif; fill:#52645b; }
+      .rule { stroke:#0d6e52; stroke-width:2; }
+      .table-head { fill:#edf5f1; }
+      .table-line { stroke:#dce6e1; stroke-width:1; }
+      .green { fill:#eaf3de; stroke:#c0dd97; }
+      .amber { fill:#faeeda; stroke:#fac775; }
+      .neutral { fill:#f1f2f4; stroke:#d7dce1; }
+      .green-text { fill:#27500a; }
+      .amber-text { fill:#85540a; }
+      .neutral-text { fill:#58636b; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="900" fill="#edf1ef"/>
+
+  <!-- PAGE 1 -->
+  <g transform="translate(35 25)">
+    <rect class="page" width="550" height="840" rx="7"/>
+    <text x="25" y="27" class="small">XELEDIF EDUCATIONAL SERVICES</text>
+    <text x="525" y="27" text-anchor="end" class="small">27 November 2026</text>
+    <line x1="25" y1="38" x2="525" y2="38" stroke="#e2e8e5"/>
+
+    <text x="25" y="76" font-family="Arial" font-size="23" font-weight="bold" fill="#172d24">Monthly Progress Report</text>
+    <text x="25" y="101" class="strong">Sample Pupil · Primary 5 Mathematics</text>
+    <text x="25" y="117" class="small">Xeledif Educational Services</text>
+    <text x="25" y="138" class="small">Period: 1–29 November 2026 · Report date: 27 November 2026</text>
+
+    <!-- Performance summary -->
+    <rect x="25" y="155" width="500" height="73" rx="7" fill="#f6faf8" stroke="#c9ded3"/>
+    <text x="42" y="182" class="strong">Cumulative performance: 77% right first time</text>
+    <text x="42" y="198" class="small">210 questions · All time</text>
+    <text x="42" y="216" class="strong">Current performance: 78% right first time</text>
+    <text x="360" y="216" class="small">130 questions · November 2026</text>
+
+    <!-- Overview -->
+    <text x="25" y="263" class="heading">Overview</text>
+    <line x1="25" y1="273" x2="525" y2="273" class="rule"/>
+
+    <g>
+      <rect x="25" y="290" width="155" height="91" rx="7" fill="#f8fcfa" stroke="#b9d8c9"/>
+      <text x="102" y="329" text-anchor="middle" class="metric">130</text>
+      <text x="102" y="351" text-anchor="middle" class="metric-label">Questions answered</text>
+
+      <rect x="197" y="290" width="155" height="91" rx="7" fill="#f8fcfa" stroke="#b9d8c9"/>
+      <text x="274" y="329" text-anchor="middle" class="metric">78%</text>
+      <text x="274" y="351" text-anchor="middle" class="metric-label">Right first time</text>
+
+      <rect x="369" y="290" width="156" height="91" rx="7" fill="#f8fcfa" stroke="#b9d8c9"/>
+      <text x="447" y="329" text-anchor="middle" class="metric">1</text>
+      <text x="447" y="351" text-anchor="middle" class="metric-label">Lesson exercise attempts</text>
+    </g>
+
+    <rect x="25" y="393" width="500" height="62" rx="7" fill="#f8fcfa" stroke="#b9d8c9"/>
+    <text x="275" y="420" text-anchor="middle" class="metric">23</text>
+    <text x="275" y="439" text-anchor="middle" class="metric-label">Practice Zone sessions</text>
+
+    <!-- Strengths -->
+    <text x="25" y="493" class="heading">Strengths</text>
+    <line x1="25" y1="503" x2="525" y2="503" class="rule"/>
+
+    <g class="body">
+      <text x="35" y="528">✓  Fractions A · Step 1 · What is a fraction?</text>
+      <text x="35" y="552">✓  Multiplication &amp; Division A · Step 4 · Factor pairs</text>
+      <text x="35" y="576">✓  Multiplication &amp; Division A · Step 7 · Prime factors</text>
+      <text x="35" y="600">✓  Decimals &amp; Percentages · Step 9 · Divide decimals</text>
+      <text x="35" y="624">✓  Multiplication &amp; Division A · Step 11 · Squared notation</text>
+      <text x="35" y="648">✓  Multiplication &amp; Division A · Step 16 · Mental division</text>
+      <text x="35" y="672">✓  Mental division strategies · Practice Zone</text>
+    </g>
+
+    <!-- Areas to focus -->
+    <text x="25" y="716" class="heading">Areas to focus on</text>
+    <line x1="25" y1="726" x2="525" y2="726" class="rule"/>
+    <text x="35" y="750" class="subheading">Needs support</text>
+    <text x="35" y="766" class="body">None yet.</text>
+    <text x="35" y="791" class="subheading">Getting there</text>
+    <text x="35" y="807" class="small">Prime numbers · Fractions greater than one</text>
+
+    <text x="25" y="830" class="tiny">Sample report preview · Page 1 of 3</text>
+  </g>
+
+  <!-- PAGE 2 -->
+  <g transform="translate(625 25)">
+    <rect class="page" width="550" height="840" rx="7"/>
+    <text x="25" y="27" class="small">XELEDIF EDUCATIONAL SERVICES</text>
+    <text x="525" y="27" text-anchor="end" class="small">Progress report — Sample Pupil</text>
+    <line x1="25" y1="38" x2="525" y2="38" stroke="#e2e8e5"/>
+
+    <text x="25" y="77" class="heading">Skill-by-skill assessment</text>
+    <line x1="25" y1="88" x2="525" y2="88" class="rule"/>
+
+    <!-- Table helper -->
+    <g transform="translate(25 110)">
+      <text x="0" y="0" class="subheading">Autumn Term · Fractions A</text>
+      <rect x="0" y="12" width="500" height="29" class="table-head"/>
+      <text x="8" y="31" class="small">Skill</text>
+      <text x="280" y="31" class="small">Status</text>
+      <text x="388" y="31" class="small">First try</text>
+      <text x="450" y="31" class="small">Questions</text>
+
+      <g class="table-line">
+        <line x1="0" y1="41" x2="500" y2="41"/>
+        <line x1="0" y1="91" x2="500" y2="91"/>
+        <line x1="0" y1="141" x2="500" y2="141"/>
+        <line x1="0" y1="191" x2="500" y2="191"/>
+      </g>
+      <g class="body">
+        <text x="8" y="62">Step 1 · What is a fraction?</text>
+        <text x="280" y="62" fill="#27500a">✓ Confident</text>
+        <text x="388" y="62">90%</text>
+        <text x="466" y="62">10</text>
+
+        <text x="8" y="112">Step 2 · Equivalent fractions</text>
+        <text x="280" y="112" fill="#58636b">○ Not enough practice</text>
+        <text x="388" y="112">100%</text>
+        <text x="466" y="112">4</text>
+
+        <text x="8" y="162">Step 11 · Fractions greater than one</text>
+        <text x="280" y="162" fill="#85540a">● Getting there</text>
+        <text x="388" y="162">60%</text>
+        <text x="466" y="162">20</text>
+      </g>
+    </g>
+
+    <!-- Decimals table -->
+    <g transform="translate(25 345)">
+      <text x="0" y="0" class="subheading">Spring Term · Decimals &amp; Percentages</text>
+      <rect x="0" y="12" width="500" height="29" class="table-head"/>
+      <text x="8" y="31" class="small">Skill</text>
+      <text x="280" y="31" class="small">Status</text>
+      <text x="388" y="31" class="small">First try</text>
+      <text x="450" y="31" class="small">Questions</text>
+      <line x1="0" y1="41" x2="500" y2="41" class="table-line"/>
+      <line x1="0" y1="91" x2="500" y2="91" class="table-line"/>
+      <text x="8" y="69" class="body">Step 9 · Divide decimals by 10, 100 and 1,000</text>
+      <text x="280" y="69" class="body" fill="#27500a">✓ Confident</text>
+      <text x="388" y="69" class="body">82%</text>
+      <text x="466" y="69" class="body">17</text>
+    </g>
+
+    <!-- Multiplication table -->
+    <g transform="translate(25 480)">
+      <text x="0" y="0" class="subheading">Autumn Term · Multiplication &amp; Division A</text>
+      <rect x="0" y="12" width="500" height="29" class="table-head"/>
+      <text x="8" y="31" class="small">Skill</text>
+      <text x="280" y="31" class="small">Status</text>
+      <text x="388" y="31" class="small">First try</text>
+      <text x="450" y="31" class="small">Questions</text>
+
+      <g class="table-line">
+        <line x1="0" y1="41" x2="500" y2="41"/>
+        <line x1="0" y1="89" x2="500" y2="89"/>
+        <line x1="0" y1="137" x2="500" y2="137"/>
+        <line x1="0" y1="185" x2="500" y2="185"/>
+        <line x1="0" y1="233" x2="500" y2="233"/>
+        <line x1="0" y1="281" x2="500" y2="281"/>
+        <line x1="0" y1="329" x2="500" y2="329"/>
+      </g>
+      <g class="body">
+        <text x="8" y="68">Step 1 · Multiples</text>
+        <text x="280" y="68">○ Not enough practice</text>
+        <text x="388" y="68">100%</text>
+        <text x="466" y="68">1</text>
+
+        <text x="8" y="116">Step 4 · Factor pairs</text>
+        <text x="280" y="116" fill="#27500a">✓ Confident</text>
+        <text x="388" y="116">90%</text>
+        <text x="466" y="116">10</text>
+
+        <text x="8" y="164">Step 5 · Common factors</text>
+        <text x="280" y="164">○ Not enough practice</text>
+        <text x="388" y="164">67%</text>
+        <text x="466" y="164">3</text>
+
+        <text x="8" y="212">Step 6 · Prime numbers</text>
+        <text x="280" y="212" fill="#85540a">● Getting there</text>
+        <text x="388" y="212">75%</text>
+        <text x="466" y="212">16</text>
+
+        <text x="8" y="260">Step 7 · Prime factors</text>
+        <text x="280" y="260" fill="#27500a">✓ Confident</text>
+        <text x="388" y="260">90%</text>
+        <text x="466" y="260">10</text>
+
+        <text x="8" y="308">Step 8 · Composite numbers</text>
+        <text x="280" y="308">○ Not enough practice</text>
+        <text x="388" y="308">100%</text>
+        <text x="466" y="308">1</text>
+
+        <text x="8" y="356">Step 11 · Squared notation</text>
+        <text x="280" y="356" fill="#27500a">✓ Confident</text>
+        <text x="388" y="356">90%</text>
+        <text x="466" y="356">10</text>
+      </g>
+    </g>
+
+    <rect x="25" y="865" width="500" height="1" fill="#ffffff"/>
+    <text x="25" y="830" class="tiny">Skill ratings are based on first-try accuracy and the number of distinct questions attempted.</text>
+    <text x="25" y="850" class="tiny">Sample report preview · Page 2 of 3</text>
+  </g>
+
+  <!-- PAGE 3 -->
+  <g transform="translate(1215 25)">
+    <rect class="page" width="550" height="840" rx="7"/>
+    <text x="25" y="27" class="small">XELEDIF EDUCATIONAL SERVICES</text>
+    <text x="525" y="27" text-anchor="end" class="small">Progress report — Sample Pupil</text>
+    <line x1="25" y1="38" x2="525" y2="38" stroke="#e2e8e5"/>
+
+    <text x="25" y="77" class="heading">Skill-by-skill assessment</text>
+    <line x1="25" y1="88" x2="525" y2="88" class="rule"/>
+    <text x="25" y="111" class="subheading">Autumn Term · Multiplication &amp; Division A · Continued</text>
+
+    <rect x="25" y="125" width="500" height="29" class="table-head"/>
+    <text x="33" y="144" class="small">Skill</text>
+    <text x="305" y="144" class="small">Status</text>
+    <text x="405" y="144" class="small">First try</text>
+    <text x="466" y="144" class="small">Questions</text>
+
+    <g class="table-line">
+      <line x1="25" y1="154" x2="525" y2="154"/>
+      <line x1="25" y1="211" x2="525" y2="211"/>
+      <line x1="25" y1="268" x2="525" y2="268"/>
+    </g>
+    <g class="body">
+      <text x="33" y="178">Step 14 · Multiplication facts and related</text>
+      <text x="33" y="192">division facts</text>
+      <text x="305" y="184">○ Not enough practice</text>
+      <text x="405" y="184">0%</text>
+      <text x="475" y="184">4</text>
+
+      <text x="33" y="235">Step 16 · Mental division strategies</text>
+      <text x="305" y="235" fill="#27500a">✓ Confident</text>
+      <text x="405" y="235">80%</text>
+      <text x="475" y="235">10</text>
+    </g>
+
+    <text x="25" y="300" class="heading">Recommended next steps</text>
+    <line x1="25" y1="311" x2="525" y2="311" class="rule"/>
+    <text x="25" y="339" class="body">Keep practising these topics:</text>
+
+    <rect x="25" y="352" width="500" height="43" rx="6" fill="#fff9ed" stroke="#f0d6a3"/>
+    <text x="40" y="378" class="body">•  Multiplication &amp; Division A · Step 6 · Prime numbers</text>
+
+    <rect x="25" y="405" width="500" height="43" rx="6" fill="#fff9ed" stroke="#f0d6a3"/>
+    <text x="40" y="431" class="body">•  Fractions A · Step 11 · Fractions greater than one</text>
+
+    <text x="25" y="475" class="small">A few more Practice Zone sessions should make these skills secure.</text>
+
+    <!-- Teacher comment -->
+    <text x="25" y="526" class="heading">Teacher's comment</text>
+    <line x1="25" y1="537" x2="525" y2="537" class="rule"/>
+    <rect x="25" y="554" width="500" height="132" rx="7" fill="#ffffff" stroke="#9cb9aa" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="42" y="578" class="small">Space reserved for teacher feedback and comments</text>
+
+    <!-- Legend -->
+    <text x="25" y="727" class="heading">How skills are rated</text>
+    <line x1="25" y1="738" x2="525" y2="738" class="rule"/>
+
+    <rect x="25" y="755" width="12" height="12" rx="6" fill="#639922"/>
+    <text x="45" y="765" class="body">Confident: 80% or more right first time</text>
+
+    <rect x="25" y="780" width="12" height="12" rx="6" fill="#BA7517"/>
+    <text x="45" y="790" class="body">Getting there: 60–79%</text>
+
+    <rect x="25" y="805" width="12" height="12" rx="6" fill="#9aa4ae"/>
+    <text x="45" y="815" class="body">Needs support: under 60%</text>
+
+    <text x="25" y="841" class="tiny">A skill is rated only after at least five different questions have been attempted.</text>
+    <text x="25" y="858" class="tiny">Sample report preview · Page 3 of 3</text>
+  </g>
+</svg>

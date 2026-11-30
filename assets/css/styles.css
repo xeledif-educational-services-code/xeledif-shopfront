@@ -231,3 +231,20 @@ a { color: var(--color-primary); }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- 10. Shared page sections (moved here so every page gets them) ---- */
+/* ---- Generic section rhythm ---- */
+.section { padding-block: var(--space-4); }
+.section--soft { background: var(--color-bg-soft); }
+.section h2 { margin-top: 0; font-size: 1.5rem; }
+.section .lead { max-width: 42rem; }              /* keeps lines at a readable length */
+
+/* ---- Closing call to action ---- */
+.cta-panel {
+  padding: var(--space-3);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+.cta-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+@media (min-width: 48em) { .cta-panel { padding: var(--space-4); } }
