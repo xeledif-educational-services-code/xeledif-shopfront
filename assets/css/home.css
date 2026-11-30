@@ -1,0 +1,102 @@
+/* home.css: sections specific to the Home page.
+   Loaded after styles.css so these rules can build on its tokens. */
+
+/* ---- Hero (brand version): the one bold element on the page ---- */
+.hero--brand {
+  position: relative;
+  overflow: hidden;                 /* clips the decorative sun at the edge */
+  padding-block: var(--space-4);
+  background: var(--color-primary);
+  color: #fff;                      /* white on #5B21B6 is about 9:1 */
+}
+.hero--brand h1 { color: #fff; margin-bottom: var(--space-2); }
+.hero--brand .hero-lead { color: #EDE9FE; }
+.hero--brand .container { position: relative; z-index: 1; }   /* text above the decoration */
+.hero--brand :focus-visible { outline-color: #fff; }          /* amber is weak on purple */
+
+/* Buttons for dark backgrounds. */
+.button--light { background: #fff; border-color: #fff; color: var(--color-primary); }
+.button--light:hover { background: #EDE9FE; border-color: #EDE9FE; }
+.button--outline-light { background: transparent; border-color: #fff; color: #fff; }
+.button--outline-light:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* Decorative sun, echoing the logo. Desktop only, so on a phone it can never
+   sit behind text and reduce contrast. */
+@media (min-width: 48em) {
+  .hero--brand::after {
+    content: "";
+    position: absolute;
+    right: -5rem; top: -5rem;
+    width: 20rem; height: 20rem;
+    border-radius: 50%;
+    background: var(--color-focus);               /* the logo's amber */
+  }
+  .hero--brand::before {
+    content: "";
+    position: absolute;
+    right: 3rem; bottom: -4rem;
+    width: 10rem; height: 10rem;
+    border-radius: 50%;
+    border: 1.25rem solid var(--color-secondary); /* teal ring: a shape, not text */
+  }
+}
+
+/* ---- Generic section rhythm ---- */
+.section { padding-block: var(--space-4); }
+.section--soft { background: var(--color-bg-soft); }
+.section h2 { margin-top: 0; font-size: 1.5rem; }
+.section .lead { max-width: 42rem; }              /* keeps lines at a readable length */
+
+/* ---- Year-group availability cards ---- */
+.year-grid { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.year-card {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-top: 6px solid var(--color-secondary);   /* status colour; the badge text says it in words too */
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+.year-card h3 { margin: 0 0 var(--space-1); }
+.year-card--partial { border-top-color: var(--color-focus); }
+.year-card--soon { border-top-color: var(--color-grey); }
+.badge--partial { border-color: var(--color-focus); }
+.badge--soon { border-color: var(--color-grey); border-style: dashed; }
+
+/* ---- Concrete, Pictorial, Abstract illustration ---- */
+.cpa-grid { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.cpa-card { padding: var(--space-2); border-radius: var(--radius); background: var(--color-bg); border: 1px solid var(--color-border); }
+.cpa-card svg { display: block; width: 100%; max-width: 10rem; height: auto; }
+.cpa-symbols { margin: 0; font-size: 2rem; font-weight: 700; color: var(--color-primary); }
+.cpa-card h3 { margin: var(--space-1) 0 0.25rem; }
+.cpa-card p { margin: 0; }
+.caption { margin-top: var(--space-2); font-size: 0.875rem; color: var(--color-grey); }
+
+/* ---- How a lesson works: a real sequence, so numbering is meaningful ---- */
+.steps { counter-reset: step; list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.steps li { position: relative; padding-left: 3.25rem; }
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff; font-weight: 700;
+}
+.steps h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.steps p { margin: 0; }
+
+/* ---- Closing call to action ---- */
+.cta-panel {
+  padding: var(--space-3);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+.cta-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+@media (min-width: 48em) {
+  .year-grid, .cpa-grid { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .cta-panel { padding: var(--space-4); }
+}
