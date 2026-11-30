@@ -12,6 +12,11 @@
 
 /* "both" keeps the starting style during the delay and the end style after.
    Staggered delays make the lines arrive one after another, like slides. */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(2.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+
 .hero--brand h1            { animation: slide-in-left 0.7s ease-out both; }
 .hero--brand .hero-lead    { animation: slide-in-left 0.7s ease-out 0.15s both; }
 .hero--brand .hero-actions { animation: slide-in-left 0.7s ease-out 0.3s both; }

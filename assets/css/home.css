@@ -20,25 +20,30 @@
 .button--outline-light { background: transparent; border-color: #fff; color: #fff; }
 .button--outline-light:hover { background: rgba(255, 255, 255, 0.15); }
 
-/* Decorative sun, echoing the logo. Desktop only, so on a phone it can never
-   sit behind text and reduce contrast. */
+/* Hero layout: text beside a lesson-step illustration on wider screens.
+   The illustration explains the product to parents; it is not decoration. */
+.hero--brand h1 { font-size: 1.6rem; }          /* the headline is long, so a slightly smaller size */
+.hero-grid { display: grid; gap: var(--space-3); align-items: center; }
+
+/* Hidden on phones to keep the page short; shown from tablet width. */
+.lesson-card { display: none; margin: 0; padding: var(--space-3); border-radius: var(--radius); background: #fff; color: var(--color-ink); }
+.lesson-card figcaption { margin-bottom: var(--space-2); font-weight: 700; }
+.lesson-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.lesson-card li { padding: 0.55rem 0.9rem; border-left: 6px solid var(--color-border); border-radius: 0.25rem; background: var(--color-bg-soft); }
+.lesson-note { margin: var(--space-2) 0 0; font-size: 0.875rem; color: var(--color-grey); }
+
+/* Palette accents as coloured edges only (never text), so contrast is unaffected. */
+.lc-blue   { border-left-color: #378ADD !important; }
+.lc-purple { border-left-color: #5B21B6 !important; }
+.lc-teal   { border-left-color: #1D9E75 !important; }
+.lc-amber  { border-left-color: #BA7517 !important; }
+.lc-coral  { border-left-color: #D85A30 !important; }
+.lc-green  { border-left-color: #639922 !important; }
+
 @media (min-width: 48em) {
-  .hero--brand::after {
-    content: "";
-    position: absolute;
-    right: -5rem; top: -5rem;
-    width: 20rem; height: 20rem;
-    border-radius: 50%;
-    background: var(--color-focus);               /* the logo's amber */
-  }
-  .hero--brand::before {
-    content: "";
-    position: absolute;
-    right: 3rem; bottom: -4rem;
-    width: 10rem; height: 10rem;
-    border-radius: 50%;
-    border: 1.25rem solid var(--color-secondary); /* teal ring: a shape, not text */
-  }
+  .hero--brand h1 { font-size: 2.1rem; }
+  .hero-grid { grid-template-columns: 3fr 2fr; gap: var(--space-4); }
+  .lesson-card { display: block; animation: slide-in-right 0.7s ease-out 0.45s both; }
 }
 
 /* ---- Generic section rhythm ---- */
