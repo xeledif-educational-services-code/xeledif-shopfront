@@ -17,9 +17,10 @@
   to   { opacity: 1; transform: none; }
 }
 
-.hero--brand h1            { animation: slide-in-left 0.7s ease-out both; }
-.hero--brand .hero-lead    { animation: slide-in-left 0.7s ease-out 0.15s both; }
-.hero--brand .hero-actions { animation: slide-in-left 0.7s ease-out 0.3s both; }
+.hero--soft h1            { animation: slide-in-left 0.7s ease-out both; }
+.hero--soft .hero-lead    { animation: slide-in-left 0.7s ease-out 0.15s both; }
+.hero--soft .hero-actions { animation: slide-in-left 0.7s ease-out 0.3s both; }
+.hero--soft .hero-art { animation: slide-in-right 0.8s ease-out 0.25s both; }
 
 /* Scroll reveal. Hidden ONLY when JavaScript is running (.js on <html>),
    so without JS the content simply shows. motion.js adds .is-visible. */

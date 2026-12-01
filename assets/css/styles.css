@@ -9,6 +9,18 @@
    Custom properties (--name) are named values defined once and reused.
    To change the brand colour later, you edit ONE line here, not fifty rules.
    Colours come from the LMS palette in DESIGN_GUIDELINES.md. */
+/* Self-hosted heading font (Nunito Sans, SIL Open Font License; licence file is in assets/fonts).
+   Hosting it ourselves means no request to a third party, which keeps visitor data private and avoids a new dependency.
+   font-display: swap shows text in the fallback font immediately, then swaps once the font arrives.
+   This is a "variable" font: one file covers every weight from 200 to 1000. */
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../fonts/NunitoSans-Variable.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-primary: #5B21B6;        /* deep purple: brand + main actions */
   --color-primary-dark: #4C1D95;   /* hover state, slightly darker */
@@ -18,6 +30,12 @@
   --color-border: #DDDDDD;
   --color-bg: #FFFFFF;
   --color-bg-soft: #F5F5F5;
+
+  /* Soft tints: used for BACKGROUNDS and decoration only, always with dark text on top. */
+  --tint-lavender: #EDE9FE;
+  --tint-mint: #DCFCE7;
+  --tint-amber: #FEF3C7;
+  --tint-blue: #E0F2FE;
   --color-focus: #BA7517;          /* amber focus ring: stands out on white AND purple */
 
   /* Contrast note: teal #1D9E75 on white is only about 3.4:1, below the 4.5:1
@@ -25,6 +43,7 @@
      large elements, never for small text, and never as a white-text button. */
 
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Nunito Sans", var(--font-body);   /* falls back to the body stack if the font is unavailable */
 
   /* A small spacing scale keeps gaps consistent (rem = relative to base font). */
   --space-1: 0.5rem;
@@ -50,7 +69,7 @@ body {
 
 img { max-width: 100%; height: auto; }   /* images never burst out of their container */
 
-h1, h2, h3 { line-height: 1.25; }
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.25; }
 
 a { color: var(--color-primary); }
 
@@ -67,10 +86,13 @@ a { color: var(--color-primary); }
   width: 100%;
   max-width: var(--content-width);
   margin-inline: auto;
-  padding-inline: var(--space-2);
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
 /* Hidden visually but still read by screen readers (for text labels). */
+/* Keeps a hyphenated word in one piece so it never splits across two lines. */
+.nowrap { white-space: nowrap; }
+
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
@@ -234,7 +256,7 @@ a { color: var(--color-primary); }
 
 /* ---- 10. Shared page sections (moved here so every page gets them) ---- */
 /* ---- Generic section rhythm ---- */
-.section { padding-block: var(--space-4); }
+.section { padding-block: clamp(3rem, 6vw, 5rem); }
 .section--soft { background: var(--color-bg-soft); }
 .section h2 { margin-top: 0; font-size: 1.5rem; }
 .section .lead { max-width: 42rem; }              /* keeps lines at a readable length */

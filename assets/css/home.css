@@ -1,49 +1,27 @@
 /* home.css: sections specific to the Home page.
    Loaded after styles.css so these rules can build on its tokens. */
 
-/* ---- Hero (brand version): the one bold element on the page ---- */
-.hero--brand {
+/* ---- Hero: soft lavender background, text beside an illustration ---- */
+.hero--soft {
   position: relative;
-  overflow: hidden;                 /* clips the decorative sun at the edge */
-  padding-block: var(--space-4);
-  background: var(--color-primary);
-  color: #fff;                      /* white on #5B21B6 is about 9:1 */
+  overflow: hidden;                       /* clips the decorative circles at the edges */
+  padding-block: clamp(3rem, 8vw, 6rem);
+  background: var(--tint-lavender);
 }
-.hero--brand h1 { color: #fff; margin-bottom: var(--space-2); }
-.hero--brand .hero-lead { color: #EDE9FE; }
-.hero--brand .container { position: relative; z-index: 1; }   /* text above the decoration */
-.hero--brand :focus-visible { outline-color: #fff; }          /* amber is weak on purple */
+/* Two large soft circles: decoration only, kept low-contrast so text stays easy to read. */
+.hero--soft::before, .hero--soft::after { content: ""; position: absolute; border-radius: 50%; background: #DDD6FE; opacity: 0.6; }
+.hero--soft::before { width: 18rem; height: 18rem; right: -6rem; top: -8rem; }
+.hero--soft::after { width: 10rem; height: 10rem; left: -4rem; bottom: -4rem; }
+.hero--soft .container { position: relative; z-index: 1; }   /* keeps text above the circles */
 
-/* Buttons for dark backgrounds. */
-.button--light { background: #fff; border-color: #fff; color: var(--color-primary); }
-.button--light:hover { background: #EDE9FE; border-color: #EDE9FE; }
-.button--outline-light { background: transparent; border-color: #fff; color: #fff; }
-.button--outline-light:hover { background: rgba(255, 255, 255, 0.15); }
-
-/* Hero layout: text beside a lesson-step illustration on wider screens.
-   The illustration explains the product to parents; it is not decoration. */
-.hero--brand h1 { font-size: 1.6rem; }          /* the headline is long, so a slightly smaller size */
+.hero--soft h1 { margin: 0 0 var(--space-2); font-size: clamp(1.9rem, 4.5vw, 3rem); color: var(--color-primary-dark); }
+.hero--soft .hero-lead { max-width: 34rem; font-size: 1.125rem; color: var(--color-ink); }
 .hero-grid { display: grid; gap: var(--space-3); align-items: center; }
-
-/* Hidden on phones to keep the page short; shown from tablet width. */
-.lesson-card { display: none; margin: 0; padding: var(--space-3); border-radius: var(--radius); background: #fff; color: var(--color-ink); }
-.lesson-card figcaption { margin-bottom: var(--space-2); font-weight: 700; }
-.lesson-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-.lesson-card li { padding: 0.55rem 0.9rem; border-left: 6px solid var(--color-border); border-radius: 0.25rem; background: var(--color-bg-soft); }
-.lesson-note { margin: var(--space-2) 0 0; font-size: 0.875rem; color: var(--color-grey); }
-
-/* Palette accents as coloured edges only (never text), so contrast is unaffected. */
-.lc-blue   { border-left-color: #378ADD !important; }
-.lc-purple { border-left-color: #5B21B6 !important; }
-.lc-teal   { border-left-color: #1D9E75 !important; }
-.lc-amber  { border-left-color: #BA7517 !important; }
-.lc-coral  { border-left-color: #D85A30 !important; }
-.lc-green  { border-left-color: #639922 !important; }
+.hero-art { width: 100%; max-width: 24rem; height: auto; justify-self: center; }
 
 @media (min-width: 48em) {
-  .hero--brand h1 { font-size: 2.1rem; }
-  .hero-grid { grid-template-columns: 3fr 2fr; gap: var(--space-4); }
-  .lesson-card { display: block; animation: slide-in-right 0.7s ease-out 0.45s both; }
+  .hero-grid { grid-template-columns: 1.25fr 1fr; gap: var(--space-4); }
+  .hero-art { max-width: 30rem; }
 }
 
 /* ---- Year-group availability cards ---- */
@@ -89,4 +67,38 @@
 @media (min-width: 48em) {
   .year-grid, .cpa-grid { grid-template-columns: repeat(3, 1fr); }
   .steps { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---- Concrete, Pictorial, Abstract: each card has its own tint and animates when it scrolls into view ---- */
+.cpa-card--concrete { background: var(--tint-amber); }
+.cpa-card--pictorial { background: var(--tint-lavender); }
+.cpa-card--abstract { background: var(--tint-mint); }
+
+/* Hidden start states apply only when JavaScript is running (.js), so without JS the finished picture simply shows.
+   The .is-visible class is added by motion.js when the card scrolls into view.
+   --i is a per-element number set in the HTML; multiplying it by a time creates a staggered, one-after-another effect. */
+
+/* Concrete: counters pop in one at a time. transform-box makes each circle scale around its own centre. */
+.js .cpa-dot { opacity: 0; transform: scale(0.3); transform-box: fill-box; transform-origin: center; }
+.js .cpa-card.is-visible .cpa-dot {
+  opacity: 1; transform: none;
+  transition: opacity 0.4s ease-out calc(var(--i) * 70ms + 0.3s),
+              transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 70ms + 0.3s);   /* the 1.56 gives a small springy overshoot */
+}
+
+/* Pictorial: each box outline "draws itself" by animating stroke-dashoffset, then its numeral fades in. */
+.js .cpa-box { stroke-dasharray: 130; stroke-dashoffset: 130; }
+.js .cpa-card.is-visible .cpa-box { stroke-dashoffset: 0; transition: stroke-dashoffset 0.7s ease-out calc(var(--i) * 250ms + 0.3s); }
+.js .cpa-num { opacity: 0; }
+.js .cpa-card.is-visible .cpa-num { opacity: 1; transition: opacity 0.4s ease-out calc(var(--i) * 250ms + 0.9s); }
+
+/* Abstract: the equation appears in two stages, "3 × 4" and then "= 12". */
+.js .eq { display: inline-block; opacity: 0; transform: translateY(0.5rem); }
+.js .cpa-card.is-visible .eq { opacity: 1; transform: none; transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+.js .cpa-card.is-visible .eq-1 { transition-delay: 0.4s; }
+.js .cpa-card.is-visible .eq-2 { transition-delay: 1.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .cpa-dot, .js .cpa-num, .js .eq { opacity: 1; transform: none; }
+  .js .cpa-box { stroke-dashoffset: 0; }
 }
