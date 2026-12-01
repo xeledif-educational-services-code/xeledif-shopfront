@@ -12,14 +12,14 @@
 .page-header .lead { margin: 0; max-width: 42rem; }
 
 /* Contact cards: one column on phones, two side by side from tablet up. */
-.contact-grid { display: grid; gap: var(--space-3); }
-.contact-card {
+.contact-grid, .two-up { display: grid; gap: var(--space-3); }
+.contact-card, .panel {
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-top: 6px solid var(--color-primary);   /* a shape, so contrast is unaffected */
   border-radius: var(--radius);
 }
-.contact-card h2 { margin-top: 0; font-size: 1.25rem; }
+.contact-card h2, .panel h2, .panel h3 { margin-top: 0; font-size: 1.25rem; }
 
 /* Long strings like an email address would otherwise push the page wider
    than a 320px screen. overflow-wrap lets them break instead of overflowing. */
@@ -30,7 +30,7 @@
 
 @media (min-width: 48em) {
   .page-header h1 { font-size: 2.25rem; }
-  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid, .two-up { grid-template-columns: 1fr 1fr; }
 }
 
 /* ---- LMS page ---- */
@@ -75,3 +75,11 @@
   .report-pages { overflow: visible; }
   .report-page { flex: 1 1 0; }
 }
+
+/* ---- About page ---- */
+/* Value cards reuse .feature-card and alternate purple/teal top edges (a shape, never text colour). */
+.value-card { border-top: 6px solid var(--color-primary); }
+.value-card:nth-child(even) { border-top-color: var(--color-secondary); }
+
+/* Keeps one illustration at a readable size instead of stretching to the full page width. */
+.figure-narrow { max-width: 34rem; margin: var(--space-3) 0 0; }
