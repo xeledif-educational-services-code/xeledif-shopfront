@@ -67,3 +67,7 @@
   .js .anim-pop, .js .anim-drop, .js .anim-grow, .js .anim-slide, .js .anim-shoot, .js .anim-fade { opacity: 1; transform: none; }
   .js .anim-draw { stroke-dashoffset: 0; }
 }
+
+/* Inner-page banners: heading, then lead text, slide in like the Home hero. */
+.page-header h1    { animation: slide-in-left 0.7s ease-out both; }
+.page-header .lead { animation: slide-in-left 0.7s ease-out 0.15s both; }

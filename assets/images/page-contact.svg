@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260">
+  <style>.float{animation:bob 5s ease-in-out infinite}.d2{animation-delay:-1.7s}.d3{animation-delay:-3.2s}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){.float{animation:none}}</style>
+  <circle cx="180" cy="135" r="112" fill="#fff" opacity=".75"/>
+  <g class="float"><rect x="60" y="62" width="160" height="76" rx="24" fill="#5B21B6"/><path d="M92 136 L78 164 L122 138 Z" fill="#5B21B6"/>
+    <g fill="#fff"><circle cx="112" cy="100" r="8"/><circle cx="140" cy="100" r="8"/><circle cx="168" cy="100" r="8"/></g></g>
+  <g class="float d2"><rect x="140" y="138" width="170" height="76" rx="24" fill="#fff" stroke="#1D9E75" stroke-width="5"/><path d="M268 212 L284 238 L240 214 Z" fill="#fff" stroke="#1D9E75" stroke-width="5" stroke-linejoin="round"/>
+    <g stroke="#C4B5FD" stroke-width="6" stroke-linecap="round"><line x1="166" y1="164" x2="276" y2="164"/><line x1="166" y1="184" x2="236" y2="184"/></g></g>
+  <g class="float d3"><rect x="262" y="52" width="58" height="42" rx="8" fill="#FEF3C7" stroke="#BA7517" stroke-width="4"/><path d="M266 58 L291 78 L316 58" fill="none" stroke="#BA7517" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>

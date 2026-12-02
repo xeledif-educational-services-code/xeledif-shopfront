@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260">
+  <style>.float{animation:bob 5s ease-in-out infinite}.d2{animation-delay:-1.7s}.d3{animation-delay:-3.2s}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){.float{animation:none}}</style>
+  <circle cx="180" cy="135" r="112" fill="#fff" opacity=".75"/>
+  <g class="float d2"><circle cx="262" cy="62" r="26" fill="#F59E0B"/><g stroke="#F59E0B" stroke-width="5" stroke-linecap="round"><line x1="262" y1="22" x2="262" y2="14"/><line x1="298" y1="62" x2="306" y2="62"/><line x1="288" y1="36" x2="294" y2="30"/></g></g>
+  <path d="M60 160 Q120 135 180 160 L180 232 Q120 208 60 232 Z" fill="#fff" stroke="#5B21B6" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M180 160 Q240 135 300 160 L300 232 Q240 208 180 232 Z" fill="#fff" stroke="#5B21B6" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="#C4B5FD" stroke-width="5" stroke-linecap="round"><line x1="80" y1="178" x2="156" y2="188"/><line x1="80" y1="196" x2="156" y2="206"/><line x1="204" y1="188" x2="280" y2="178"/><line x1="204" y1="206" x2="280" y2="196"/></g>
+  <path d="M180 160 V112" stroke="#1D9E75" stroke-width="6" stroke-linecap="round"/>
+  <path d="M180 128 Q150 120 146 96 Q172 100 180 128 Z" fill="#1D9E75"/>
+  <path d="M180 118 Q210 110 214 86 Q188 90 180 118 Z" fill="#0F766E"/>
+  <g class="float"><circle cx="70" cy="80" r="14" fill="#5B21B6"/><text x="70" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">+</text></g>
+  <g class="float d3"><rect x="296" y="120" width="30" height="30" rx="8" fill="#DCFCE7" stroke="#1D9E75" stroke-width="3"/></g>
+</svg>
