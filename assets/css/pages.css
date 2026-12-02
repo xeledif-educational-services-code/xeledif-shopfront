@@ -83,3 +83,6 @@
 
 /* Keeps one illustration at a readable size instead of stretching to the full page width. */
 .figure-narrow { max-width: 34rem; margin: var(--space-3) 0 0; }
+
+/* Small animated drawing at the top of a curriculum card (decorative). */
+.card-art { display: block; width: 100%; max-width: 9rem; height: auto; margin-bottom: var(--space-2); }

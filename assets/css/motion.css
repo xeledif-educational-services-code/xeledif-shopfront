@@ -42,3 +42,28 @@
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---- Reusable SVG animation helpers ----
+   Put one of these classes on an SVG shape inside any element that receives .is-visible (any .reveal card).
+   Set style="--i:N" on a shape to stagger it (the Nth shape starts N x 100ms later).
+   Start states apply only when JavaScript runs (.js), so without JS the finished drawing shows. */
+.js .anim-pop   { opacity: 0; transform: scale(0.3); transform-box: fill-box; transform-origin: center; }   /* grows from its own centre */
+.js .anim-drop  { opacity: 0; transform: translateY(-14px); }                                                /* falls into place (units are SVG units) */
+.js .anim-grow  { transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; }                 /* bars rise from the baseline */
+.js .anim-slide { opacity: 0; transform: translateX(-30px); }
+.js .anim-shoot { opacity: 0; transform: translate(40px, -20px); }
+.js .anim-fade  { opacity: 0; }
+.js .anim-draw  { stroke-dasharray: var(--len, 100); stroke-dashoffset: var(--len, 100); }                   /* line "draws itself"; --len is its length */
+
+.js .is-visible .anim-pop   { opacity: 1; transform: none; transition: opacity 0.4s ease-out calc(var(--i, 0) * 100ms + 0.3s), transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 100ms + 0.3s); }
+.js .is-visible .anim-drop  { opacity: 1; transform: none; transition: opacity 0.4s ease-out calc(var(--i, 0) * 120ms + 0.3s), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 120ms + 0.3s); }
+.js .is-visible .anim-grow  { transform: none; transition: transform 0.6s ease-out calc(var(--i, 0) * 120ms + 0.3s); }
+.js .is-visible .anim-slide,
+.js .is-visible .anim-shoot { opacity: 1; transform: none; transition: opacity 0.5s ease-out calc(var(--i, 0) * 120ms + 0.3s), transform 0.6s ease-out calc(var(--i, 0) * 120ms + 0.3s); }
+.js .is-visible .anim-fade  { opacity: 1; transition: opacity 0.5s ease-out calc(var(--i, 0) * 300ms + 0.4s); }
+.js .is-visible .anim-draw  { stroke-dashoffset: 0; transition: stroke-dashoffset 0.8s ease-out calc(var(--i, 0) * 250ms + 0.3s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .anim-pop, .js .anim-drop, .js .anim-grow, .js .anim-slide, .js .anim-shoot, .js .anim-fade { opacity: 1; transform: none; }
+  .js .anim-draw { stroke-dashoffset: 0; }
+}

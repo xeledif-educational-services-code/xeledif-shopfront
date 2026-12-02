@@ -48,25 +48,24 @@
 .cpa-card p { margin: 0; }
 .caption { margin-top: var(--space-2); font-size: 0.875rem; color: var(--color-grey); }
 
-/* ---- How a lesson works: a real sequence, so numbering is meaningful ---- */
+/* ---- How learning works: four image cards in a real sequence, so an ordered list fits ---- */
 .steps { counter-reset: step; list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
-.steps li { position: relative; padding-left: 3.25rem; }
+.steps li { position: relative; }
+/* The step number sits on top of the illustration, in the corner. */
 .steps li::before {
-  counter-increment: step;
-  content: counter(step);
-  position: absolute; left: 0; top: 0;
-  display: grid; place-items: center;
-  width: 2.25rem; height: 2.25rem;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff; font-weight: 700;
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 0.75rem; top: 0.75rem; z-index: 1;
+  display: grid; place-items: center; width: 2rem; height: 2rem;
+  border-radius: 50%; background: var(--color-primary); color: #fff; font-weight: 700;
 }
+.step-art { display: block; width: 100%; height: auto; background: var(--tint-lavender); }
+.step-body { padding: var(--space-2) var(--space-3) var(--space-3); }
 .steps h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
 .steps p { margin: 0; }
 
 @media (min-width: 48em) {
   .year-grid, .cpa-grid { grid-template-columns: repeat(3, 1fr); }
-  .steps { grid-template-columns: repeat(4, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ---- Concrete, Pictorial, Abstract: each card has its own tint and animates when it scrolls into view ---- */
@@ -101,4 +100,8 @@
 @media (prefers-reduced-motion: reduce) {
   .js .cpa-dot, .js .cpa-num, .js .eq { opacity: 1; transform: none; }
   .js .cpa-box { stroke-dashoffset: 0; }
+}
+
+@media (min-width: 64em) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
 }
