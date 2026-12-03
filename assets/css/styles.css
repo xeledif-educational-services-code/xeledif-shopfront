@@ -148,7 +148,10 @@ a { color: var(--color-primary); }
   gap: var(--space-1) var(--space-2);
   padding-block: var(--space-1);
 }
-.brand img { display: block; height: 3.25rem; width: auto; }
+/* The wordmark's width is about 4.2 times its height. On a phone, min() shrinks the height just enough that the logo
+   and the Menu button still fit on one row; (100vw - 8.5rem) is the space left after page padding and the button. */
+.brand img { display: block; height: min(3.25rem, calc((100vw - 8.5rem) / 4.2)); width: auto; }
+@media (min-width: 48em) { .brand img { height: 3.75rem; } }
 
 .nav-list {
   list-style: none;
@@ -232,8 +235,11 @@ a { color: var(--color-primary); }
 @media (min-width: 48em) {           /* about 768px: tablet and up */
   .hero h1 { font-size: 2.5rem; }
   .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
 
-  /* Desktop: menu always visible, button hidden, links in a row. */
+/* Header navigation: the full menu needs about 1100px, so tablets keep the Menu button and
+   only screens from 70em (about 1120px) show the links in a row. */
+@media (min-width: 70em) {
   .js .nav-toggle { display: none; }
   .site-nav, .js .site-nav { display: block; flex-basis: auto; margin-left: auto; }
   .nav-list { flex-direction: row; align-items: center; gap: var(--space-1); }

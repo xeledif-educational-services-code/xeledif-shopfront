@@ -41,8 +41,8 @@
   });
 
   // Reset state when the window becomes desktop-wide. CSS shows the nav at
-  // 48em regardless; this keeps the button label and aria state tidy too.
-  window.matchMedia('(min-width: 48em)').addEventListener('change', function (event) {
+  // 70em regardless; this keeps the button label and aria state tidy too.
+  window.matchMedia('(min-width: 70em)').addEventListener('change', function (event) {
     if (event.matches) setMenu(false);
   });
 })();
