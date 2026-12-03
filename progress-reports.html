@@ -42,9 +42,12 @@
 
   <main id="main">
     <section class="page-header">
-      <div class="container">
-        <h1>Progress reports</h1>
-        <p class="lead">Printable pupil progress reports that give a clear picture of how a pupil is getting on, and a sound basis for conversations about learning.</p>
+      <div class="container page-header-grid">
+        <div>
+          <h1>Progress reports</h1>
+          <p class="lead">Printable pupil progress reports that give a clear picture of how a pupil is getting on, and a sound basis for conversations about learning.</p>
+        </div>
+        <img class="page-art" src="assets/images/page-reports.svg" alt="" width="360" height="260">
       </div>
     </section>
 
@@ -68,11 +71,11 @@
       <div class="container reveal">
         <h2>How skills are rated</h2>
         <p>A skill is rated only after at least five different questions have been attempted.</p>
-        <ul class="checklist">
-          <li><strong>Confident:</strong> 80% or more right first time.</li>
-          <li><strong>Getting there:</strong> 60–79% right first time.</li>
-          <li><strong>Needs support:</strong> under 60% right first time.</li>
-        </ul>
+        <div class="rating-grid reveal-group">
+          <div class="rating-card image-card reveal"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="20" fill="#15803D"/><path d="M11 20 l6 6 l12 -13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Confident</h3><p>80% or more right first time.</p></div>
+          <div class="rating-card image-card reveal"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="20" fill="#92400E"/><circle cx="20" cy="20" r="7" fill="#fff"/></svg><h3>Getting there</h3><p>60–79% right first time.</p></div>
+          <div class="rating-card image-card reveal"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#4B5563" stroke-width="4"/><line x1="12" y1="20" x2="28" y2="20" stroke="#4B5563" stroke-width="4" stroke-linecap="round"/></svg><h3>Needs support</h3><p>Under 60% right first time.</p></div>
+        </div>
       </div>
     </section>
 

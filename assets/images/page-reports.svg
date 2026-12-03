@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260">
+  <style>.float{animation:bob 5s ease-in-out infinite}.d2{animation-delay:-1.7s}.d3{animation-delay:-3.2s}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){.float{animation:none}}</style>
+  <circle cx="180" cy="135" r="112" fill="#fff" opacity=".75"/>
+  <rect x="104" y="28" width="152" height="204" rx="10" fill="#fff" stroke="#5B21B6" stroke-width="5"/>
+  <rect x="120" y="44" width="70" height="9" rx="4.500" fill="#5B21B6"/>
+  <circle cx="148" cy="98" r="24" fill="none" stroke="#E5E7EB" stroke-width="9"/>
+  <path d="M148 74 A24 24 0 1 1 124 98" fill="none" stroke="#1D9E75" stroke-width="9" stroke-linecap="round"/>
+  <g><rect x="190" y="104" width="12" height="18" rx="2" fill="#C4B5FD"/><rect x="208" y="90" width="12" height="32" rx="2" fill="#5B21B6"/><rect x="226" y="76" width="12" height="46" rx="2" fill="#0F766E"/></g>
+  <g><circle cx="128" cy="160" r="7" fill="#15803D"/><rect x="144" y="157" width="96" height="6" rx="3" fill="#E5E7EB"/>
+     <circle cx="128" cy="182" r="7" fill="#BA7517"/><rect x="144" y="179" width="76" height="6" rx="3" fill="#E5E7EB"/>
+     <circle cx="128" cy="204" r="7" fill="#9CA3AF"/><rect x="144" y="201" width="88" height="6" rx="3" fill="#E5E7EB"/></g>
+  <g class="float"><rect x="244" y="44" width="96" height="36" rx="18" fill="#fff"/><circle cx="264" cy="62" r="9" fill="#15803D"/><path d="M259 62 l4 4 l8 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="280" y="67" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">Strength</text></g>
+  <g class="float d2"><path d="M46 110 l6 12 13 2 -9.500 9 2.300 13 -11.800 -6.200 -11.800 6.200 2.300 -13 -9.500 -9 13 -2 z" fill="#F59E0B"/></g>
+  <g class="float d3"><circle cx="300" cy="190" r="16" fill="#DCFCE7" stroke="#1D9E75" stroke-width="3"/></g>
+</svg>
