@@ -9,6 +9,18 @@
    Custom properties (--name) are named values defined once and reused.
    To change the brand colour later, you edit ONE line here, not fifty rules.
    Colours come from the LMS palette in DESIGN_GUIDELINES.md. */
+/* Self-hosted heading font (Nunito Sans, SIL Open Font License; licence file is in assets/fonts).
+   Hosting it ourselves means no request to a third party, which keeps visitor data private and avoids a new dependency.
+   font-display: swap shows text in the fallback font immediately, then swaps once the font arrives.
+   This is a "variable" font: one file covers every weight from 200 to 1000. */
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../fonts/NunitoSans-Variable.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-primary: #5B21B6;        /* deep purple: brand + main actions */
   --color-primary-dark: #4C1D95;   /* hover state, slightly darker */
@@ -18,6 +30,12 @@
   --color-border: #DDDDDD;
   --color-bg: #FFFFFF;
   --color-bg-soft: #F5F5F5;
+
+  /* Soft tints: used for BACKGROUNDS and decoration only, always with dark text on top. */
+  --tint-lavender: #EDE9FE;
+  --tint-mint: #DCFCE7;
+  --tint-amber: #FEF3C7;
+  --tint-blue: #E0F2FE;
   --color-focus: #BA7517;          /* amber focus ring: stands out on white AND purple */
 
   /* Contrast note: teal #1D9E75 on white is only about 3.4:1, below the 4.5:1
@@ -25,6 +43,7 @@
      large elements, never for small text, and never as a white-text button. */
 
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Nunito Sans", var(--font-body);   /* falls back to the body stack if the font is unavailable */
 
   /* A small spacing scale keeps gaps consistent (rem = relative to base font). */
   --space-1: 0.5rem;
@@ -50,7 +69,7 @@ body {
 
 img { max-width: 100%; height: auto; }   /* images never burst out of their container */
 
-h1, h2, h3 { line-height: 1.25; }
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.25; }
 
 a { color: var(--color-primary); }
 
@@ -67,10 +86,13 @@ a { color: var(--color-primary); }
   width: 100%;
   max-width: var(--content-width);
   margin-inline: auto;
-  padding-inline: var(--space-2);
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
 /* Hidden visually but still read by screen readers (for text labels). */
+/* Keeps a hyphenated word in one piece so it never splits across two lines. */
+.nowrap { white-space: nowrap; }
+
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
@@ -126,7 +148,10 @@ a { color: var(--color-primary); }
   gap: var(--space-1) var(--space-2);
   padding-block: var(--space-1);
 }
-.brand img { display: block; height: 3.25rem; width: auto; }
+/* The wordmark's width is about 4.2 times its height. On a phone, min() shrinks the height just enough that the logo
+   and the Menu button still fit on one row; (100vw - 8.5rem) is the space left after page padding and the button. */
+.brand img { display: block; height: min(3.25rem, calc((100vw - 8.5rem) / 4.2)); width: auto; }
+@media (min-width: 48em) { .brand img { height: 3.75rem; } }
 
 .nav-list {
   list-style: none;
@@ -210,8 +235,11 @@ a { color: var(--color-primary); }
 @media (min-width: 48em) {           /* about 768px: tablet and up */
   .hero h1 { font-size: 2.5rem; }
   .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
 
-  /* Desktop: menu always visible, button hidden, links in a row. */
+/* Header navigation: the full menu needs about 1100px, so tablets keep the Menu button and
+   only screens from 70em (about 1120px) show the links in a row. */
+@media (min-width: 70em) {
   .js .nav-toggle { display: none; }
   .site-nav, .js .site-nav { display: block; flex-basis: auto; margin-left: auto; }
   .nav-list { flex-direction: row; align-items: center; gap: var(--space-1); }
@@ -234,7 +262,7 @@ a { color: var(--color-primary); }
 
 /* ---- 10. Shared page sections (moved here so every page gets them) ---- */
 /* ---- Generic section rhythm ---- */
-.section { padding-block: var(--space-4); }
+.section { padding-block: clamp(3rem, 6vw, 5rem); }
 .section--soft { background: var(--color-bg-soft); }
 .section h2 { margin-top: 0; font-size: 1.5rem; }
 .section .lead { max-width: 42rem; }              /* keeps lines at a readable length */
@@ -248,3 +276,31 @@ a { color: var(--color-primary); }
 .cta-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
 
 @media (min-width: 48em) { .cta-panel { padding: var(--space-4); } }
+
+/* ---- 11. Image card: a card whose top is a picture or illustration ---- */
+.image-card {
+  overflow: hidden;                                  /* clips the picture to the rounded corners */
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-bg);
+}
+/* Gentle lift on hover, only on devices that can hover and for people who have not asked for reduced motion.
+   The second selector is more specific so it also beats the scroll-reveal rule that sets transform: none. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .image-card:hover, .js .image-card.is-visible:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(26, 26, 26, 0.08); }
+}
+
+/* ---- 12. Split section: text beside a visual statement ---- */
+.split { display: grid; gap: var(--space-4); align-items: center; }
+@media (min-width: 48em) { .split { grid-template-columns: 3fr 2fr; } }
+
+/* "Learn. Practise. Improve." as three pills that step to the right, like climbing stairs.
+   They slide in one after another (anim-slide, staggered with --i) when the section scrolls into view. */
+.chip-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.chip-stack li { padding: 1rem 1.5rem; border-radius: 999px; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-ink); }
+.chip-stack li:nth-child(1) { background: var(--tint-lavender); }
+.chip-stack li:nth-child(2) { background: var(--tint-mint); margin-left: var(--space-3); }
+.chip-stack li:nth-child(3) { background: var(--tint-amber); margin-left: var(--space-4); }
+
+/* Call-to-action panel: soft tint instead of plain white. */
+.cta-panel { background: var(--tint-lavender); border-color: #C4B5FD; }

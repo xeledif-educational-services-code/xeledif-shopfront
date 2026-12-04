@@ -4,10 +4,25 @@
 /* Plain page banner: quieter than the Home hero, so the Home page keeps
    the one bold moment on the site. */
 .page-header {
-  padding-block: var(--space-4);
-  background: var(--color-bg-soft);
-  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--tint-lavender);
 }
+/* One soft decorative circle; kept low-contrast so text stays easy to read. */
+.page-header::before { content: ""; position: absolute; width: 14rem; height: 14rem; right: -5rem; top: -7rem; border-radius: 50%; background: #DDD6FE; opacity: 0.6; }
+.page-header .container { position: relative; z-index: 1; }   /* text above the circle */
+.page-header h1 { color: var(--color-primary-dark); }
+
+/* Optional illustration beside the banner text (About, Contact). */
+.page-header-grid { display: grid; gap: var(--space-3); align-items: center; }
+.page-art { width: 100%; max-width: 18rem; height: auto; justify-self: center; }
+@media (min-width: 48em) {
+  .page-header-grid { grid-template-columns: 1.4fr 1fr; }
+  .page-art { max-width: 22rem; }
+}
+
+.contact-icon { display: block; width: 3rem; height: 3rem; margin-bottom: var(--space-1); }
 .page-header h1 { margin: 0 0 var(--space-1); font-size: 1.75rem; }
 .page-header .lead { margin: 0; max-width: 42rem; }
 
@@ -83,3 +98,29 @@
 
 /* Keeps one illustration at a readable size instead of stretching to the full page width. */
 .figure-narrow { max-width: 34rem; margin: var(--space-3) 0 0; }
+
+/* Small animated drawing at the top of a curriculum card (decorative). */
+.card-art { display: block; width: 100%; max-width: 9rem; height: auto; margin-bottom: var(--space-2); }
+
+/* Contact cards: push each button to the bottom so both buttons line up even when the text above differs in length. */
+.contact-card { display: flex; flex-direction: column; }
+.contact-card .button { margin-top: auto; align-self: flex-start; }
+
+/* Checklists get a drawn tick instead of a bullet. The tick is two borders of a small box, rotated. */
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { position: relative; padding-left: 1.75rem; margin-bottom: 0.4rem; }
+.checklist li::before { content: ""; position: absolute; left: 0.1rem; top: 0.45em; width: 0.9rem; height: 0.5rem; border-left: 3px solid #15803D; border-bottom: 3px solid #15803D; transform: rotate(-45deg); }
+
+/* Term, Topic, Step: three tints so the levels read as different layers. */
+.structure li:nth-child(1) { border-left-color: #5B21B6; background: var(--tint-lavender); }
+.structure li:nth-child(2) { border-left-color: #0F766E; background: var(--tint-mint); }
+.structure li:nth-child(3) { border-left-color: #92400E; background: var(--tint-amber); }
+
+/* Skill-rating cards. Each rating has its own icon SHAPE (tick, dot, ring) as well as a colour,
+   and the rating is spelled out in words, so colour is never the only signal. */
+.rating-grid { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.rating-card { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-bg); }
+.rating-card svg { display: block; width: 2.5rem; height: 2.5rem; margin-bottom: 0.5rem; }
+.rating-card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.rating-card p { margin: 0; }
+@media (min-width: 48em) { .rating-grid { grid-template-columns: repeat(3, 1fr); } }

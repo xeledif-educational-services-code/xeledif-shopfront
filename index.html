@@ -10,6 +10,8 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <!-- Order matters: later files can build on earlier ones. -->
+  <!-- Preload the heading font so it arrives early; crossorigin is required for font preloads. -->
+  <link rel="preload" href="assets/fonts/NunitoSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <link rel="stylesheet" href="assets/css/home.css">
@@ -23,7 +25,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img src="assets/xeledif-wordmark.svg" alt="Xeledif Educational Services, home">
+        <img src="assets/xeledif-wordmark.svg" alt="Xeledif Educational Services, home" width="433" height="104">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -42,69 +44,58 @@
   </header>
 
   <main id="main">
-    <!-- 1. Hero: platform-level wording; the visual explains what a lesson contains -->
-    <section class="hero hero--brand">
+    <!-- 1. Hero: shorter headline, with the audience stated in the line beneath -->
+    <section class="hero hero--soft">
       <div class="container hero-grid">
         <div>
-          <h1>An online learning platform designed to support upper-primary pupils (Primary 4 to Primary 6) in their learning and academic development.</h1>
-          <p class="hero-lead">Our current course, Xeledif Maths, follows the UK National Curriculum.</p>
+          <h1>Helping <span class="nowrap">upper-primary</span> pupils learn with confidence.</h1>
+          <p class="hero-lead">An online learning platform for Primary 4 to Primary 6, with structured lessons, practice and clear progress. Our current course, Xeledif Maths, follows the UK National Curriculum.</p>
           <div class="hero-actions">
-            <a class="button button--light" href="contact.html">Speak to us about enrolment</a>
-            <a class="button button--outline-light" href="#approach">Explore the learning approach</a>
+            <a class="button" href="contact.html">Speak to us about enrolment</a>
+            <a class="button button--secondary" href="#approach">Explore the learning approach</a>
           </div>
         </div>
-        <!-- A figure is a self-contained illustration. The list is real text, so screen readers can read it. -->
-        <figure class="lesson-card">
-          <figcaption>What a lesson step can include</figcaption>
-          <ul>
-            <li class="lc-blue">Warm-up</li>
-            <li class="lc-purple">Worked example</li>
-            <li class="lc-teal">Diagram</li>
-            <li class="lc-amber">Strategy card</li>
-            <li class="lc-coral">Misconception warning</li>
-            <li class="lc-green">Exercise with instant feedback</li>
-          </ul>
-          <p class="lesson-note">An illustration, not a lesson screenshot.</p>
-        </figure>
+        <!-- Decorative illustration: empty alt text tells screen readers to skip it. Not lazy-loaded, because it is the first thing visitors see. -->
+        <img class="hero-art" src="assets/images/hero-learner.svg" alt="" width="480" height="400" fetchpriority="high">
       </div>
     </section>
 
     <!-- 2. Who we are: about the organisation, not a repeat of the hero -->
     <section class="section">
-      <div class="container reveal">
-        <h2>Who we are</h2>
-        <p class="lead">Xeledif Educational Services is an online educational platform focused on helping upper-primary pupils develop their knowledge, confidence and understanding through structured learning.</p>
-        <p class="lead">Our current offering, Xeledif Maths, provides structured mathematics lessons aligned with the UK National Curriculum, combining guided learning, exercises and additional practice to support pupils as they learn.</p>
-        <p class="lead">Xeledif is based in Nigeria and online-first, so pupils can learn wherever they have internet access.</p>
+      <div class="container split reveal">
+        <div>
+          <h2>Who we are</h2>
+          <p class="lead">Xeledif Educational Services is an online educational platform focused on helping upper-primary pupils develop their knowledge, confidence and understanding through structured learning.</p>
+          <p class="lead">Our current offering, Xeledif Maths, provides structured mathematics lessons aligned with the UK National Curriculum, combining guided learning, exercises and additional practice to support pupils as they learn.</p>
+          <p class="lead">Xeledif is based in Nigeria and online-first, so pupils can learn wherever they have internet access.</p>
+        </div>
+        <ul class="chip-stack">
+          <li class="anim-slide" style="--i:0">Learn.</li>
+          <li class="anim-slide" style="--i:1">Practise.</li>
+          <li class="anim-slide" style="--i:2">Improve.</li>
+        </ul>
       </div>
     </section>
 
-    <!-- 4. Teaching approach (course-level, so it names Mathematics) -->
+    <!-- 4. Teaching approach (course-level, so it names Mathematics). Each card animates in sequence when scrolled into view. -->
     <section class="section" id="approach">
       <div class="container">
         <h2 class="reveal">The Concrete–Pictorial–Abstract approach</h2>
         <p class="lead reveal">Xeledif Maths uses the Concrete–Pictorial–Abstract approach to help pupils build understanding step by step. Lessons move from practical or visual representations towards mathematical symbols and methods.</p>
         <div class="cpa-grid reveal-group">
-          <div class="cpa-card reveal">
-            <!-- Decorative drawing: aria-hidden hides it from screen readers; the text below carries the meaning -->
-            <svg viewBox="0 0 120 60" aria-hidden="true" focusable="false" fill="#BA7517">
-              <g><circle cx="15" cy="18" r="6"/><circle cx="29" cy="18" r="6"/><circle cx="15" cy="34" r="6"/><circle cx="29" cy="34" r="6"/></g>
-              <g><circle cx="55" cy="18" r="6"/><circle cx="69" cy="18" r="6"/><circle cx="55" cy="34" r="6"/><circle cx="69" cy="34" r="6"/></g>
-              <g><circle cx="95" cy="18" r="6"/><circle cx="109" cy="18" r="6"/><circle cx="95" cy="34" r="6"/><circle cx="109" cy="34" r="6"/></g>
-            </svg>
+          <div class="cpa-card cpa-card--concrete reveal">
+            <!-- Decorative drawings are hidden from screen readers (aria-hidden); the text beneath carries the meaning. -->
+            <svg viewBox="0 0 120 60" aria-hidden="true" focusable="false" fill="#BA7517"><circle class="cpa-dot" style="--i:0" cx="15" cy="18" r="6"/><circle class="cpa-dot" style="--i:1" cx="29" cy="18" r="6"/><circle class="cpa-dot" style="--i:2" cx="15" cy="34" r="6"/><circle class="cpa-dot" style="--i:3" cx="29" cy="34" r="6"/><circle class="cpa-dot" style="--i:4" cx="55" cy="18" r="6"/><circle class="cpa-dot" style="--i:5" cx="69" cy="18" r="6"/><circle class="cpa-dot" style="--i:6" cx="55" cy="34" r="6"/><circle class="cpa-dot" style="--i:7" cx="69" cy="34" r="6"/><circle class="cpa-dot" style="--i:8" cx="95" cy="18" r="6"/><circle class="cpa-dot" style="--i:9" cx="109" cy="18" r="6"/><circle class="cpa-dot" style="--i:10" cx="95" cy="34" r="6"/><circle class="cpa-dot" style="--i:11" cx="109" cy="34" r="6"/></svg>
             <h3>Concrete</h3>
             <p>Begin with something practical that can be counted.</p>
           </div>
-          <div class="cpa-card reveal">
-            <svg viewBox="0 0 120 60" aria-hidden="true" focusable="false" fill="#F5F5F5" stroke="#5B21B6" stroke-width="3" text-anchor="middle">
-              <rect x="6" y="14" width="32" height="30" rx="4"/><rect x="44" y="14" width="32" height="30" rx="4"/><rect x="82" y="14" width="32" height="30" rx="4"/>
-              <g fill="#1A1A1A" stroke="none" font-size="18" font-weight="700"><text x="22" y="35">4</text><text x="60" y="35">4</text><text x="98" y="35">4</text></g>
-            </svg>
+          <div class="cpa-card cpa-card--pictorial reveal">
+            <svg viewBox="0 0 120 60" aria-hidden="true" focusable="false" fill="none" stroke="#5B21B6" stroke-width="3" text-anchor="middle"><rect class="cpa-box" style="--i:0" x="6" y="14" width="32" height="30" rx="4"/><rect class="cpa-box" style="--i:1" x="44" y="14" width="32" height="30" rx="4"/><rect class="cpa-box" style="--i:2" x="82" y="14" width="32" height="30" rx="4"/><g fill="#1A1A1A" stroke="none" font-size="18" font-weight="700"><text class="cpa-num" style="--i:0" x="22" y="35">4</text><text class="cpa-num" style="--i:1" x="60" y="35">4</text><text class="cpa-num" style="--i:2" x="98" y="35">4</text></g></svg>
             <h3>Pictorial</h3>
             <p>Show the same idea as a picture or diagram.</p>
           </div>
-          <div class="cpa-card reveal">
-            <p class="cpa-symbols" aria-hidden="true">3 × 4 = 12</p>
+          <div class="cpa-card cpa-card--abstract reveal">
+            <p class="cpa-symbols" aria-hidden="true"><span class="eq eq-1">3 × 4</span> <span class="eq eq-2">= 12</span></p>
             <h3>Abstract</h3>
             <p>Move on to numbers and mathematical symbols.</p>
           </div>
@@ -118,10 +109,10 @@
       <div class="container">
         <h2 class="reveal">How learning works</h2>
         <ol class="steps reveal-group">
-          <li class="reveal"><h3>Lesson</h3><p>Structured steps with worked examples, diagrams and strategy cards.</p></li>
-          <li class="reveal"><h3>Exercise</h3><p>Ten automatically marked multiple-choice questions with instant feedback.</p></li>
-          <li class="reveal"><h3>Practice Zone</h3><p>Optional extra practice of up to ten questions, with hints linked to worked examples.</p></li>
-          <li class="reveal"><h3>Progress view</h3><p>Scorecards and printable progress reports.</p></li>
+          <li class="image-card reveal"><svg class="step-art" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><g stroke="#5B21B6" stroke-width="3" stroke-linejoin="round" fill="#fff"><path d="M30 34 Q55 24 80 34 L80 78 Q55 68 30 78 Z"/><path d="M80 34 Q105 24 130 34 L130 78 Q105 68 80 78 Z"/></g><g stroke="#C4B5FD" stroke-width="3" stroke-linecap="round"><line class="anim-slide" style="--i:0" x1="40" y1="46" x2="70" y2="48"/><line class="anim-slide" style="--i:1" x1="40" y1="56" x2="70" y2="58"/><line class="anim-slide" style="--i:2" x1="40" y1="66" x2="62" y2="67"/></g><path class="anim-pop" style="--i:3" d="M108 44 l3.5 7 7.5 1 -5.500 5.300 1.400 7.500 -6.900 -3.700 -6.900 3.700 1.400 -7.500 -5.500 -5.300 7.500 -1 z" fill="#BA7517"/></svg><div class="step-body"><h3>Lesson</h3><p>Structured steps with worked examples, diagrams and strategy cards.</p></div></li>
+          <li class="image-card reveal"><svg class="step-art" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect x="52" y="12" width="20" height="20" rx="5" fill="#fff" stroke="#5B21B6" stroke-width="3"/><rect x="82" y="19" width="62" height="6" rx="3" fill="#C4B5FD"/><path class="anim-draw" style="--len:30;--i:0" d="M56 22 l5 5 l9 -11" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="36" width="20" height="20" rx="5" fill="#fff" stroke="#5B21B6" stroke-width="3"/><rect x="82" y="43" width="62" height="6" rx="3" fill="#C4B5FD"/><path class="anim-draw" style="--len:30;--i:1" d="M56 46 l5 5 l9 -11" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="60" width="20" height="20" rx="5" fill="#fff" stroke="#5B21B6" stroke-width="3"/><rect x="82" y="67" width="62" height="6" rx="3" fill="#C4B5FD"/><path class="anim-draw" style="--len:30;--i:2" d="M56 70 l5 5 l9 -11" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="step-body"><h3>Exercise</h3><p>Ten automatically marked multiple-choice questions with instant feedback.</p></div></li>
+          <li class="image-card reveal"><svg class="step-art" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><circle cx="70" cy="48" r="34" fill="#fff" stroke="#5B21B6" stroke-width="3"/><circle cx="70" cy="48" r="22" fill="#DDD6FE"/><circle class="anim-pop" style="--i:1" cx="70" cy="48" r="10" fill="#5B21B6"/><g class="anim-shoot"><line x1="146" y1="14" x2="74" y2="46" stroke="#BA7517" stroke-width="4" stroke-linecap="round"/><path d="M146 14 l-3 11 M146 14 l-11 3" stroke="#BA7517" stroke-width="3" stroke-linecap="round"/></g></svg><div class="step-body"><h3>Practice Zone</h3><p>Optional extra practice of up to ten questions, with hints linked to worked examples.</p></div></li>
+          <li class="image-card reveal"><svg class="step-art" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><line x1="20" y1="76" x2="145" y2="76" stroke="#555" stroke-width="2.5"/><path class="anim-draw" style="--len:140" d="M28 68 L56 52 L86 56 L114 30 L140 18" fill="none" stroke="#1D9E75" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#5B21B6"><circle class="anim-pop" style="--i:0" cx="28" cy="68" r="5"/><circle class="anim-pop" style="--i:1" cx="56" cy="52" r="5"/><circle class="anim-pop" style="--i:2" cx="86" cy="56" r="5"/><circle class="anim-pop" style="--i:3" cx="114" cy="30" r="5"/><circle class="anim-pop" style="--i:4" cx="140" cy="18" r="5"/></g></svg><div class="step-body"><h3>Progress view</h3><p>Scorecards and printable progress reports.</p></div></li>
         </ol>
       </div>
     </section>
